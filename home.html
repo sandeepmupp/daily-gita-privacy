@@ -18,6 +18,7 @@
       --accent: #c86d1f;
       --accent-dark: #a65614;
       --border: #ebe2d5;
+      --frame: #231d16;
     }
     * {
       box-sizing: border-box;
@@ -36,7 +37,7 @@
       padding: 16px 24px;
     }
     .nav {
-      max-width: 880px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -57,6 +58,7 @@
     .nav-links {
       display: flex;
       gap: 20px;
+      flex-wrap: wrap;
       font-size: 0.94rem;
     }
     .nav-links a {
@@ -68,7 +70,7 @@
       color: var(--accent);
     }
     main {
-      max-width: 880px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 36px 20px 56px;
     }
@@ -119,11 +121,336 @@
       font-weight: 600;
       color: var(--text);
     }
+
+    /* 5-Screenshot Fanned Showcase */
+    .preview-section {
+      background: linear-gradient(180deg, #ffffff 0%, #fdf6ec 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 20px 28px;
+      margin-bottom: 28px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(44, 36, 27, 0.03);
+      overflow-x: clip;
+    }
+    .preview-section h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+    .preview-subtitle {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .phone-showcase {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 12px;
+      padding: 26px 8px 28px;
+    }
+    .phone-item {
+      min-width: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+    .phone-pos-1 {
+      flex: 1 1 0;
+      max-width: 152px;
+      z-index: 1;
+      transform: rotate(-4.5deg) translateY(16px);
+    }
+    .phone-pos-2 {
+      flex: 1.09 1 0;
+      max-width: 166px;
+      z-index: 2;
+      transform: rotate(-2.2deg) translateY(3px);
+    }
+    .phone-pos-3 {
+      flex: 1.2 1 0;
+      max-width: 184px;
+      z-index: 3;
+      transform: translateY(-10px);
+    }
+    .phone-pos-4 {
+      flex: 1.09 1 0;
+      max-width: 166px;
+      z-index: 2;
+      transform: rotate(2.2deg) translateY(3px);
+    }
+    .phone-pos-5 {
+      flex: 1 1 0;
+      max-width: 152px;
+      z-index: 1;
+      transform: rotate(4.5deg) translateY(16px);
+    }
+    .phone-item:hover,
+    .phone-item:focus-within {
+      z-index: 10;
+      transform: rotate(0deg) translateY(-14px) scale(1.06);
+    }
+    .phone-trigger {
+      all: unset;
+      display: block;
+      width: 100%;
+      cursor: zoom-in;
+      border-radius: 22px;
+    }
+    .phone-trigger:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+    .phone-frame {
+      position: relative;
+      background: var(--frame);
+      padding: 6px;
+      border-radius: 22px;
+      border: 1px solid #3c3227;
+      box-shadow: 0 14px 28px rgba(44, 36, 27, 0.16), 0 3px 8px rgba(44, 36, 27, 0.08);
+    }
+    .phone-frame::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38px;
+      height: 8px;
+      background: rgba(20, 16, 12, 0.85);
+      border-radius: 999px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .phone-screen {
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      border-radius: 17px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .phone-screen img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .phone-caption {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--accent-dark);
+    }
+    .phone-subcaption {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Carousel Dots (Mobile Only) */
+    .carousel-dots {
+      display: none;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: #dfd3c3;
+      cursor: pointer;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+    .carousel-dot.is-active {
+      width: 22px;
+      background: var(--accent);
+    }
+
+    /* Mobile Swipe Strip */
+    @media (max-width: 767px) {
+      .preview-section {
+        padding: 28px 0 24px;
+      }
+      .preview-section h2,
+      .preview-subtitle {
+        padding: 0 18px;
+      }
+      .phone-showcase {
+        justify-content: flex-start;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 16px;
+        padding: 12px 24px 16px;
+      }
+      .phone-showcase::-webkit-scrollbar {
+        display: none;
+      }
+      .phone-item,
+      .phone-pos-1,
+      .phone-pos-2,
+      .phone-pos-3,
+      .phone-pos-4,
+      .phone-pos-5 {
+        flex: 0 0 68%;
+        max-width: 238px;
+        transform: none;
+        scroll-snap-align: center;
+      }
+      .phone-item:hover,
+      .phone-item:focus-within {
+        transform: translateY(-4px);
+      }
+      .phone-trigger {
+        border-radius: 28px;
+      }
+      .phone-frame {
+        padding: 9px;
+        border-radius: 28px;
+      }
+      .phone-frame::before {
+        top: 14px;
+        width: 52px;
+        height: 11px;
+      }
+      .phone-screen {
+        border-radius: 20px;
+      }
+      .phone-caption {
+        font-size: 0.88rem;
+      }
+      .phone-subcaption {
+        font-size: 0.8rem;
+      }
+      .carousel-dots {
+        display: flex;
+      }
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(24, 18, 12, 0.86);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 64px;
+    }
+    .lightbox.is-open {
+      display: flex;
+    }
+    .lightbox-inner {
+      position: relative;
+      max-width: 100%;
+      max-height: 92vh;
+      text-align: center;
+    }
+    .lightbox-img {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      background: var(--card);
+    }
+    .lightbox-caption {
+      margin-top: 12px;
+      color: #fdfaf5;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+    .lightbox-counter {
+      margin-top: 4px;
+      color: #d6c8b6;
+      font-size: 0.82rem;
+    }
+    .lightbox-close,
+    .lightbox-nav {
+      position: fixed;
+      z-index: 1002;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(35, 29, 22, 0.82);
+      color: #ffffff;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+    }
+    .lightbox-close:hover,
+    .lightbox-nav:hover {
+      background: var(--accent);
+    }
+    .lightbox-close {
+      top: 18px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+    .lightbox-nav {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+    .lightbox-prev {
+      left: 16px;
+    }
+    .lightbox-next {
+      right: 16px;
+    }
+    @media (max-width: 600px) {
+      .lightbox {
+        padding: 20px 16px 76px;
+      }
+      .lightbox-nav {
+        top: auto;
+        bottom: 20px;
+        transform: none;
+        width: 42px;
+        height: 42px;
+      }
+      .lightbox-prev {
+        left: calc(50% - 56px);
+      }
+      .lightbox-next {
+        right: calc(50% - 56px);
+      }
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 18px;
       margin-bottom: 28px;
+    }
+    @media (max-width: 639px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
     .card {
       background: var(--card);
@@ -207,6 +534,7 @@
     <nav class="nav" aria-label="Primary Navigation">
       <a class="brand" href="./home.html">Daily <span>Gita</span></a>
       <div class="nav-links">
+        <a href="#preview">Preview</a>
         <a href="#features">Features</a>
         <a href="#reading-levels">Reading Levels</a>
         <a href="./index.html">Privacy Policy</a>
@@ -226,6 +554,121 @@
         <span class="platform-pill">Available for Android</span>
         <span class="platform-pill">Available for iOS</span>
         <span class="platform-pill">Ad-Free &amp; Privacy-First</span>
+      </div>
+    </section>
+
+    <section id="preview" class="preview-section" aria-labelledby="preview-heading">
+      <h2 id="preview-heading">A Glimpse Inside Daily Gita</h2>
+      <p class="preview-subtitle">Hover to explore or tap any screenshot to browse full size.</p>
+
+      <div id="phoneShowcase" class="phone-showcase">
+        <figure class="phone-item phone-pos-1">
+          <button
+            type="button"
+            class="phone-trigger"
+            data-full="./pic1.jpg"
+            data-caption="Daily Shlok &amp; Illustration"
+            aria-label="Enlarge screenshot 1: Daily Shlok and Illustration"
+          >
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <img src="./pic1.jpg" alt="Daily Gita app screenshot 1 showing today's shlok and storybook illustration" />
+              </div>
+            </div>
+          </button>
+          <figcaption class="phone-caption">
+            Daily Shlok
+            <span class="phone-subcaption">Verse &amp; illustration</span>
+          </figcaption>
+        </figure>
+
+        <figure class="phone-item phone-pos-2">
+          <button
+            type="button"
+            class="phone-trigger"
+            data-full="./pic2.jpg"
+            data-caption="Sanskrit Audio &amp; Translation"
+            aria-label="Enlarge screenshot 2: Sanskrit Audio and Translation"
+          >
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <img src="./pic2.jpg" alt="Daily Gita app screenshot 2 showing Sanskrit audio recitation and translation" />
+              </div>
+            </div>
+          </button>
+          <figcaption class="phone-caption">
+            Audio &amp; Meaning
+            <span class="phone-subcaption">Listen in Sanskrit</span>
+          </figcaption>
+        </figure>
+
+        <figure class="phone-item phone-pos-3">
+          <button
+            type="button"
+            class="phone-trigger"
+            data-full="./pic3.jpg"
+            data-caption="Tailored Reading Levels"
+            aria-label="Enlarge screenshot 3: Tailored Reading Levels"
+          >
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <img src="./pic3.jpg" alt="Daily Gita app screenshot 3 showing tailored reading levels and reflections" />
+              </div>
+            </div>
+          </button>
+          <figcaption class="phone-caption">
+            Reading Levels
+            <span class="phone-subcaption">Kids, Teens &amp; Adults</span>
+          </figcaption>
+        </figure>
+
+        <figure class="phone-item phone-pos-4">
+          <button
+            type="button"
+            class="phone-trigger"
+            data-full="./pic4.jpg"
+            data-caption="Chapter Archive Tree"
+            aria-label="Enlarge screenshot 4: Chapter Archive Tree"
+          >
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <img src="./pic4.jpg" alt="Daily Gita app screenshot 4 showing the expandable 18-chapter archive" />
+              </div>
+            </div>
+          </button>
+          <figcaption class="phone-caption">
+            By Chapter
+            <span class="phone-subcaption">All 18 chapters</span>
+          </figcaption>
+        </figure>
+
+        <figure class="phone-item phone-pos-5">
+          <button
+            type="button"
+            class="phone-trigger"
+            data-full="./pic5.jpg"
+            data-caption="Calendar Archive View"
+            aria-label="Enlarge screenshot 5: Calendar Archive View"
+          >
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <img src="./pic5.jpg" alt="Daily Gita app screenshot 5 showing the monthly calendar archive" />
+              </div>
+            </div>
+          </button>
+          <figcaption class="phone-caption">
+            By Calendar
+            <span class="phone-subcaption">Browse by date</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="carousel-dots" aria-label="Screenshot navigation">
+        <button type="button" class="carousel-dot is-active" aria-label="Show screenshot 1" aria-pressed="true"></button>
+        <button type="button" class="carousel-dot" aria-label="Show screenshot 2" aria-pressed="false"></button>
+        <button type="button" class="carousel-dot" aria-label="Show screenshot 3" aria-pressed="false"></button>
+        <button type="button" class="carousel-dot" aria-label="Show screenshot 4" aria-pressed="false"></button>
+        <button type="button" class="carousel-dot" aria-label="Show screenshot 5" aria-pressed="false"></button>
       </div>
     </section>
 
@@ -280,7 +723,7 @@
     <section class="section-box">
       <h2>Privacy, Account Security &amp; Support</h2>
       <p>
-        Daily Gita uses secure OAuth sign-in (Google, Apple, Microsoft, or Facebook) solely to save and sync your preferred Reading Level across devices[span_1](start_span)[span_1](end_span). We never display advertisements, never sell user data, and provide instant one-tap account deletion inside the app under <strong>Profile &gt; Delete Account</strong>[span_2](start_span)[span_2](end_span).
+        Daily Gita uses secure OAuth sign-in (Google, Apple, Microsoft, or Facebook) solely to save and sync your preferred Reading Level across devices. We never display advertisements, never sell user data, and provide instant one-tap account deletion inside the app under <strong>Profile &gt; Delete Account</strong>.
       </p>
       <p>
         <strong>Developer:</strong> Pebbleworks<br />
@@ -295,7 +738,119 @@
       <a href="./index.html">Privacy Policy</a>
       <a href="./terms.html">Terms of Service</a>
     </div>
-    <div>&copy; 2026  Pebbleworks. All rights reserved.</div>
+    <div>&copy; 2026 Pebbleworks. All rights reserved.</div>
   </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Screenshot preview">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous screenshot">&#8249;</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+      <div id="lightboxCounter" class="lightbox-counter"></div>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next screenshot">&#8250;</button>
+  </div>
+
+  <script>
+    (function () {
+      const showcase = document.getElementById('phoneShowcase');
+      const items = Array.from(document.querySelectorAll('.phone-item'));
+      const triggers = Array.from(document.querySelectorAll('.phone-trigger'));
+      const dots = Array.from(document.querySelectorAll('.carousel-dot'));
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxCounter = document.getElementById('lightboxCounter');
+      const closeBtn = document.getElementById('lightboxClose');
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+
+      let currentIndex = 0;
+      let lastTrigger = null;
+
+      function renderSlide(index) {
+        currentIndex = (index + triggers.length) % triggers.length;
+        const trigger = triggers[currentIndex];
+        lightboxImg.src = trigger.getAttribute('data-full');
+        lightboxImg.alt = trigger.querySelector('img').alt;
+        lightboxCaption.textContent = trigger.getAttribute('data-caption') || '';
+        lightboxCounter.textContent = (currentIndex + 1) + ' / ' + triggers.length;
+      }
+
+      function openLightbox(index) {
+        lastTrigger = triggers[index];
+        renderSlide(index);
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        lightboxImg.src = '';
+        document.body.style.overflow = '';
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      triggers.forEach((btn, idx) => {
+        btn.addEventListener('click', () => openLightbox(idx));
+      });
+      closeBtn.addEventListener('click', closeLightbox);
+      prevBtn.addEventListener('click', () => renderSlide(currentIndex - 1));
+      nextBtn.addEventListener('click', () => renderSlide(currentIndex + 1));
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') renderSlide(currentIndex - 1);
+        else if (e.key === 'ArrowRight') renderSlide(currentIndex + 1);
+      });
+
+      function setActiveDot(index) {
+        dots.forEach((dot, idx) => {
+          const isActive = idx === index;
+          dot.classList.toggle('is-active', isActive);
+          dot.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+      }
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => {
+          items[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          setActiveDot(idx);
+        });
+      });
+
+      let scrollTicking = false;
+      showcase.addEventListener('scroll', () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          const showcaseRect = showcase.getBoundingClientRect();
+          const center = showcaseRect.left + showcaseRect.width / 2;
+          let closestIdx = 0;
+          let closestDist = Infinity;
+          items.forEach((item, idx) => {
+            const rect = item.getBoundingClientRect();
+            const dist = Math.abs(center - (rect.left + rect.width / 2));
+            if (dist < closestDist) {
+              closestDist = dist;
+              closestIdx = idx;
+            }
+          });
+          setActiveDot(closestIdx);
+          scrollTicking = false;
+        });
+      }, { passive: true });
+    })();
+  </script>
 </body>
 </html>
